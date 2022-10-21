@@ -21,14 +21,26 @@ linkStyle 0,1,2,3,4,5,6 stroke-width:1;
 - **Table**: A dataset can have multiple tables, eg: Excel file can have multiple sheets or a json can have multiple table data, etc.
 - **Snapshot**: Holds actual data and metadata after the extraction. Saved in different database than other entities. Associated with a table.
 - **Column**: We'll probably have this table as well to store metadata and stats about columns. Associated with table.
+- ... TODO
 
 ## Rough Ideas about particular actions
 ### Join
 `(tableA, tableB, joinOptions) -> new Table(type=join, tableA, tableB, joinOptions)` 
 
-**Note**: When to create a snapshot? or should create at all?
+**Note**: *When to create a snapshot? or should create at all?*
 
 ### Union
 `(tableA, tableB, unionOptions) -> new Table(type=join, tableA, tableB, unionOptions)` 
 
-**Note**: When to create a snapshot? or should create at all?
+**Note**: *When to create a snapshot? or should create at all?*
+
+## DIVE Usecase Flow
+1. I upload two csvs: `users.csv` and `tasks.csv` under some default project(default project for the first milestone).
+2. Upload API:
+   - Create a `Dataset` and return id(which will later be used for polling the upload/extraction stauts).
+   - BG: send for upload
+   - BG: send for extraction to python worker(PWorker)
+   - **Pworker**
+      - Extracts the file, reports success/error and updates the corresponding dataset along with the meta data.
+      - Inserts the extracted data to snapshot table in another database.
+3. ... TODO
