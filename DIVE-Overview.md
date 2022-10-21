@@ -14,3 +14,21 @@ graph BT
     DS --> DDB
 linkStyle 0,1,2,3,4,5,6 stroke-width:1;
 ```
+
+## Entities
+- **Project, Geo, Organization, User, Role, Permission**: These are similar to those in DEEP and won't be used for first milestone.
+- **Dataset**: Corresponds to the uploaded file and is associated with project. Holds info about raw data, its metadata and file upload/extraction status.
+- **Table**: A dataset can have multiple tables, eg: Excel file can have multiple sheets or a json can have multiple table data, etc.
+- **Snapshot**: Holds actual data and metadata after the extraction. Saved in different database than other entities. Associated with a table.
+- **Column**: We'll probably have this table as well to store metadata and stats about columns. Associated with table.
+
+## Rough Ideas about particular actions
+### Join
+`(tableA, tableB, joinOptions) -> new Table(type=join, tableA, tableB, joinOptions)` 
+
+**Note**: When to create a snapshot? or should create at all?
+
+### Union
+`(tableA, tableB, unionOptions) -> new Table(type=join, tableA, tableB, unionOptions)` 
+
+**Note**: When to create a snapshot? or should create at all?
