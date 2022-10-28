@@ -18,6 +18,7 @@ linkStyle 0,1,2,3,4,5,6 stroke-width:1;
 ## Entities
 - **Project, Geo, Organization, User, Role, Permission**: These are similar to those in DEEP and won't be used for first milestone.
 - **Dataset**: Corresponds to the uploaded file and is associated with project. Holds info about raw data, its metadata and file upload/extraction status.
+- **Data**: Subset of tables present in datasets within a project as well as some new tables formed by joining/unioning dataset tables. A table is imported to the data section for a project. *From the mockups*.
 - **Table**: A dataset can have multiple tables, eg: Excel file can have multiple sheets or a json can have multiple table data, etc.
 - **Snapshot**: Holds actual data and metadata after the extraction. Saved in different database than other entities. Associated with a table.
 - **Column**: We'll probably have this table as well to store metadata and stats about columns. Associated with table.
@@ -37,10 +38,20 @@ linkStyle 0,1,2,3,4,5,6 stroke-width:1;
 ## DIVE Usecase Flow
 1. I upload two csvs: `users.csv` and `tasks.csv` under some default project(default project for the first milestone).
 2. Upload API:
-   - Create a `Dataset` and return id(which will later be used for polling the upload/extraction stauts).
-   - BG: send for upload
-   - BG: send for extraction to python worker(PWorker)
+   - Create a `Dataset` and return its id(which will later be used for polling the upload/extraction stauts).
+   - In background,
+       - upload files to S3
+       - send for extraction to python worker(PWorker)
    - **Pworker**
       - Extracts the file, reports success/error and updates the corresponding dataset along with the meta data.
       - Inserts the extracted data to snapshot table in another database.
-3. ... TODO
+3. Listing APIs
+    - List datasets for a project: Fetch from App Database
+    - List tables for each dataset: Fetch from App Database
+4. Detail APIs(all fetched from App Database)
+    - List metadata for each dataset
+    - List metadata for each table
+    - List stats/metadata for each column
+5. Fetch Table Rows
+    - from Data database.
+    - Most probably doable from app server. Not sure if we need a different data server as we'll be fetching with pagination.
