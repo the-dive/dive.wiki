@@ -35,10 +35,13 @@ linkStyle 0,1,2,3,4,5,6 stroke-width:1;
 
 **Note**: *When to create a snapshot? or should create at all?*
 
+### Server Sent Events(SSE) vs Web Sockets
+- Most probably SSE will be suitable
+
 ## DIVE Usecase Flow
 1. I upload two csvs: `users.csv` and `tasks.csv` under some default project(default project for the first milestone).
 2. Upload API:
-   - Create a `Dataset` and return its id(which will later be used for polling the upload/extraction stauts).
+   - Create a `Dataset` and return its id(which will later be used for polling the upload/extraction stauts). Or use SSE connection to publish status to the client.
    - In background,
        - upload files to S3
        - send for extraction to python worker(PWorker)
@@ -55,3 +58,7 @@ linkStyle 0,1,2,3,4,5,6 stroke-width:1;
 5. Fetch Table Rows
     - from Data database.
     - Most probably doable from app server. Not sure if we need a different data server as we'll be fetching with pagination.
+6. The tables in the sidepane are draggable to workspace(the main pane) where
+   we modify the table properties and custimize/duplicate/remove/rename it. We can also drag multiple
+   tables and create join/union relations among them.
+7. Column modification APIs.
