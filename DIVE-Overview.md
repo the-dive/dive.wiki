@@ -5,13 +5,17 @@ graph BT
     DDB(fa:fa-database Data Database)
     AS[App Server]
     DS[Data Server]
+    PW[Python Worker]
+    GW[Go Worker]
     C[Client] -->|1. upload file| AS
     AS -->|2. Create Dataset| ADB
-    AS -->|3. Extract data| AS
-    AS -->|4. Insert data| DDB
+    AS -->|3. Extract data| PW
+    PW -->|4. Insert data| DDB
     C -->|5. Fetch data| DS
-    C -->|6. Update data| DS
-    DS --> DDB
+    C -->|6. Update data| AS
+    AS -->|7. Modify data| GW
+    DS -->|5.1 Read data| DDB
+    GW -->|8. Update db data|DDB
 linkStyle 0,1,2,3,4,5,6 stroke-width:1;
 ```
 
@@ -48,17 +52,40 @@ linkStyle 0,1,2,3,4,5,6 stroke-width:1;
    - **Pworker**
       - Extracts the file, reports success/error and updates the corresponding dataset along with the meta data.
       - Inserts the extracted data to snapshot table in another database.
-3. Listing APIs
+3. List:
     - List datasets for a project: Fetch from App Database
     - List tables for each dataset: Fetch from App Database
-4. Detail APIs(all fetched from App Database)
+4. View Details(all fetched from App Database):
     - List metadata for each dataset
     - List metadata for each table
     - List stats/metadata for each column
-5. Fetch Table Rows
-    - from Data database.
+5. View Table Rows
+    - Fetch from Data database.
     - Most probably doable from app server. Not sure if we need a different data server as we'll be fetching with pagination.
 6. The tables in the sidepane are draggable to workspace(the main pane) where
-   we modify the table properties and custimize/duplicate/remove/rename it. We can also drag multiple
-   tables and create join/union relations among them.
-7. Column modification APIs.
+   we modify the table properties and custimize/duplicate/remove/rename it. We can
+   also drag multiple tables and create join/union relations among them. The
+   dragged tables are only considered for data preparation phase.
+7. Editing Table properties:
+    - header levels: h1, h2, h3, etc.
+    - time zone: for date time fields. Not for now
+    - should trim white space? : boolean
+    - treat these as NA: string, Not for now
+8. Column stats
+    - Number fields: min, max, mean, median, SD, NA counts
+    - String: unique values, min len, max len, NA counts
+9. Column modification Operations
+    - Change column type: For example cast integers to string, or strings to numbers
+    - Delete column
+    - Split: For example, split by spaces
+    - Extraction: for example, extract first word from the column values
+    - Replace:
+    - In-place or create new column for extraction and replacement
+10. Rows Modification Operations
+    - Sort rows
+    - Filter rows: simple filters like exact match on certain column values
+    - Delete rows
+11. Create new tables from existing tables by:
+    - Duplication of a table
+    - Joining two tables: Inner join, Left Join
+    - Unioning tables: Not for now
