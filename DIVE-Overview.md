@@ -89,3 +89,5 @@ linkStyle 0,1,2,3,4,5,6 stroke-width:1;
     - Duplication of a table
     - Joining two tables: Inner join, Left Join
     - Unioning tables: Not for now
+12. For conflict:
+    - We apply Ostrich's algorithm. If User A modifies before user B then when user B is trying to modify, we identify the change already made by A and just simply notify "The data is already modified in server, please pull it and make changes afterwards. Your current change will be lost".
