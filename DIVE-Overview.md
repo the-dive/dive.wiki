@@ -89,5 +89,7 @@ linkStyle 0,1,2,3,4,5,6 stroke-width:1;
     - Duplication of a table
     - Joining two tables: Inner join, Left Join
     - Unioning tables: Not for now
-12. For conflict:
+12. Every action of user is stored in database. Snapshots are created based on the actions in a batch. We will probably just keep the first, last and a couple of intermediate snapshots so that we can revert back to any point in time. For now, we create new snapshots for every N(TBD) actions accumulated.
+13. Client fetches data in batch(paginated) and the actions are on the fly applied to the paginated data and sent to the client.
+14. For conflict:
     - We apply Ostrich's algorithm. If User A modifies before user B then when user B is trying to modify, we identify the change already made by A and just simply notify "The data is already modified in server, please pull it and make changes afterwards. Your current change will be lost".
