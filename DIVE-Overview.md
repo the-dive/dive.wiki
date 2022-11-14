@@ -26,21 +26,78 @@ linkStyle 0,1,2,3,4,5,6 stroke-width:1;
 - **Table**: A dataset can have multiple tables, eg: Excel file can have multiple sheets or a json can have multiple table data, etc.
 - **Snapshot**: Holds actual data and metadata after the extraction. Saved in different database than other entities. Associated with a table.
 - **Column**: We'll probably have this table as well to store metadata and stats about columns. Associated with table.
-- ... TODO
+- **Action**: We record every action of user on the table or column or maybe on project/org as well(in future).
 
-## Rough Ideas about particular actions
-### Join
-`(tableA, tableB, joinOptions) -> new Table(type=join, tableA, tableB, joinOptions)` 
+The basic ERD is shown below:
+```mermaid
+erDiagram
+    BaseModel {
+        datetime created_at
+        int created_by
+        datetime modified_at
+        int modified_by
+    }
+    Project {}
+    Organization {}
+    User {}
+    Role {}
+    Permission{}
 
-**Note**: *When to create a snapshot? or should create at all?*
+    Dataset {
+      int id
+      int project_id FK
+      string name
+      string file_url
+      enum status "uploaded|extracted|pending"
+      bool has_errored
+      enum file_type "excel|csv|tsv|json"
+      int file_size_bytes
+      json metadata
+   }
+   Table {
+    int id
+    int dataset_id
+    string name
+    bool is_added_to_workspace
+    json properties
+    json metadata
+   }
+   Column {
+    int id
+    int table_id
+    string name
+    json propertie
+    json metadata
+    json stats
+    json stats_calculation_status "pending|completed"
+   }
+   Snapshot {
+    int id
+    int table_id FK
+    string version
+    json rows
+    json metadata
+   }
+   Action {
+    int id
+    int table_id FK
+    int column_id FK "nullable"
+    string snapshot_version "version instead of fk because snapshot is in another table"
+    int order "The order of execution of the action"
+    string name
+    enum type "TBD: something, but not sure at the moment"
+    json properties "About the arguments and the number of arguments"
+   }
 
-### Union
-`(tableA, tableB, unionOptions) -> new Table(type=join, tableA, tableB, unionOptions)` 
-
-**Note**: *When to create a snapshot? or should create at all?*
-
-### Server Sent Events(SSE) vs Web Sockets
-- Most probably SSE will be suitable
+   Project ||--|{ Dataset : "has"
+   Dataset ||--|{ Table : "has"
+   Table ||--|{ Column : "has"
+   Column ||--|{ Action: "has"
+   Table ||--|{ Action: "has"
+   User }|--|{ Project : "belongs to"
+   User ||--|{ Role: "has"
+   Role ||--|{ Permission: "has"
+```
 
 ## DIVE Usecase Flow
 1. I upload two csvs: `users.csv` and `tasks.csv` under some default project(default project for the first milestone).
@@ -93,3 +150,17 @@ linkStyle 0,1,2,3,4,5,6 stroke-width:1;
 13. Client fetches data in batch(paginated) and the actions are on the fly applied to the paginated data and sent to the client.
 14. For conflict:
     - We apply Ostrich's algorithm. If User A modifies before user B then when user B is trying to modify, we identify the change already made by A and just simply notify "The data is already modified in server, please pull it and make changes afterwards. Your current change will be lost".
+
+## Rough Ideas about particular actions
+### Join
+`(tableA, tableB, joinOptions) -> new Table(type=join, tableA, tableB, joinOptions)` 
+
+**Note**: *When to create a snapshot? or should create at all?*
+
+### Union
+`(tableA, tableB, unionOptions) -> new Table(type=join, tableA, tableB, unionOptions)` 
+
+**Note**: *When to create a snapshot? or should create at all?*
+
+### Server Sent Events(SSE) vs Web Sockets
+- Most probably SSE will be suitable
