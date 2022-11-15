@@ -26,7 +26,7 @@ linkStyle 0,1,2,3,4,5,6 stroke-width:1;
 - **Table**: A dataset can have multiple tables, eg: Excel file can have multiple sheets or a json can have multiple table data, etc.
 - **Snapshot**: Holds actual data and metadata after the extraction. Saved in different database than other entities. Associated with a table.
 - **Column**: We'll probably have this table as well to store metadata and stats about columns. Associated with table.
-- **Action**: We record every action of user on the table or column or maybe on project/org as well(in future).
+- **Action**: We record every action of user on the table or column or maybe on project/org as well(in future). An action contains info about the table/column it'll modify, the version of snapshot, it's order or execution, previous action's hash(to discourage arbitrary actions pushing). Actions will have linear history. In future, if we decide to allow simultaneous actions, we'll also devise ways to make linear history. 
 
 The basic ERD is shown below:
 ```mermaid
@@ -85,6 +85,8 @@ erDiagram
     string snapshot_version "version instead of fk because snapshot is in another table"
     int order "The order of execution of the action"
     string name
+    string hash
+    string previous_action_hash
     enum type "TBD: something, but not sure at the moment"
     json properties "About the arguments and the number of arguments"
    }
