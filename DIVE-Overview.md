@@ -153,6 +153,19 @@ erDiagram
 14. For conflict:
     - We apply Ostrich's algorithm. If User A modifies before user B then when user B is trying to modify, we identify the change already made by A and just simply notify "The data is already modified in server, please pull it and make changes afterwards. Your current change will be lost".
 
+## Rows/Cols supported by other software
+### Google Sheets
+- 10 million cells
+- 18278 columns
+- 200 sheets per notebook
+- max string length 50,000
+- 40000 new rows at a time
+- insert 26 cols at a time
+
+### Tableau
+- only 50 cols
+- Billions of rows
+
 ## Rough Ideas about particular actions
 ### Join
 `(tableA, tableB, joinOptions) -> new Table(type=join, tableA, tableB, joinOptions)` 
