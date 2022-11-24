@@ -85,9 +85,7 @@ erDiagram
     string snapshot_version "version instead of fk because snapshot is in another table"
     int order "The order of execution of the action"
     string name
-    string hash
-    string previous_action_hash
-    enum type "TBD: something, but not sure at the moment"
+    enum type "column_wise|table_wise"
     json properties "About the arguments and the number of arguments"
    }
 
