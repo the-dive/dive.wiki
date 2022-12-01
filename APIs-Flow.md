@@ -1,6 +1,10 @@
 ## 1. File upload
 ### Request
-- file object
+```
+{
+    createFile(data: {fileType: EXCEL, file: ""})
+}
+```
 ### Response
 ```
 dataset {
