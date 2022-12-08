@@ -1,9 +1,23 @@
 ## 1. File upload
 ### Request
 ```
-{
-    createFile(data: {fileType: EXCEL, file: ""})
-}
+mutation Mutation($data: CreateDatasetInputType!) {
+                createDataset(data: $data) {
+                    ok
+                    errors
+                    result {
+                        id
+                        name
+                        status
+                        tables {
+                            id
+                            name
+                            status
+                            isAddedToWorkspace
+                        }
+                    }
+                }
+            }
 ```
 ### Response
 ```
