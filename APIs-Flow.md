@@ -41,10 +41,10 @@ dataset {
 ### Request
 ```
 {
-    dataset {
-        id,
-        tables: [],
-        tableDetail
+    table (id: ID!) {
+        isAddedToWorkspace
+        previewData
+        status
     }
 
 }
@@ -52,26 +52,12 @@ dataset {
 
 ### Response
 ```
-dataset {
+table {
     id: 1,
     status: pending/complete/errored,
     name,
-    tables: [
-        {
-            id,
-            name,
-            status: pending/complete/errored,
-            is_added_to_workspace
-        }
-    ],
-    tableDetail: {
-        id,
-        name,
-        status,
-        is_added_to_workspace,
-        preview,
-        properties,
-    }
+    previewData,
+    isAddedToWorkspace
 }
 ```
 
